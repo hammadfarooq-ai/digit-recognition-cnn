@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handwritten Digit Recognition</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Handwritten Digit Recognition</h1>
+      <p class="subtitle">Draw or upload a digit (0–9) — CNN-powered recognition</p>
+      <div id="health" class="health"></div>
+    </header>
+
+    <main>
+      <section class="card draw-section">
+        <h2>Draw a digit</h2>
+        <div class="canvas-wrap">
+          <canvas id="canvas" width="280" height="280"></canvas>
+          <div class="canvas-actions">
+            <button type="button" id="btn-clear">Clear</button>
+            <button type="button" id="btn-predict-canvas">Predict</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card upload-section">
+        <h2>Or upload an image</h2>
+        <div class="upload-wrap">
+          <input type="file" id="file-input" accept="image/*">
+          <button type="button" id="btn-upload">Choose file & predict</button>
+        </div>
+      </section>
+
+      <section class="card result-section">
+        <h2>Prediction</h2>
+        <div id="result" class="result">
+          <div id="result-digit" class="result-digit">—</div>
+          <div id="result-confidence" class="result-confidence"></div>
+          <div id="result-bar" class="result-bar"></div>
+        </div>
+      </section>
+
+      <section class="card history-section">
+        <h2>Recent predictions</h2>
+        <div id="history" class="history"></div>
+      </section>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
